@@ -1062,4 +1062,155 @@ body {
         width: 100%;
         justify-content: center;
     }
+<<<<<<< Updated upstream
+=======
+
+    .modal-header-left {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .modal-header-info {
+        align-items: center;
+    }
+
+    .modal-product-image {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* ===== АДАПТИВНІСТЬ ДЛЯ ЗОБРАЖЕНЬ У СПИСКУ ===== */
+.grid.list .product-image {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .grid.list .product-image {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+
+/* ============================================================
+   НОВІ СТИЛІ ДЛЯ ПОЛІВ advantages, active, target
+   ============================================================ */
+
+/* Переваги в картці */
+.card .advantages {
+    margin: 8px 0 10px;
+    padding: 8px 12px;
+    background: #e8f5e9;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid #2e7d32;
+    font-size: 13px;
+}
+
+[data-theme="dark"] .card .advantages {
+    background: #1a3a1a;
+    border-left-color: #4caf50;
+}
+
+.card .advantages strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #2e7d32;
+    margin-bottom: 4px;
+}
+
+[data-theme="dark"] .card .advantages strong {
+    color: #81c784;
+}
+
+.card .advantages ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.card .advantages ul li {
+    padding: 2px 0 2px 20px;
+    position: relative;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.card .advantages ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+[data-theme="dark"] .card .advantages ul li::before {
+    color: #4caf50;
+}
+
+/* Активні компоненти в картці */
+.card .active-components {
+    margin: 6px 0 10px;
+    padding: 6px 12px;
+    background: var(--bg-filter);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.card .active-components strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+/* Ціль в картці */
+.card .target {
+    margin: 6px 0 10px;
+    padding: 6px 12px;
+    background: #e3f2fd;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: #0d47a1;
+    border-left: 3px solid #1565c0;
+}
+
+[data-theme="dark"] .card .target {
+    background: #0a1a3a;
+    color: #64b5f6;
+    border-left-color: #1e88e5;
+}
+
+.card .target strong {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: inherit;
+}
+
+/* ===== АДАПТИВНІСТЬ ===== */
+@media (max-width: 700px) {
+    .card .advantages ul li {
+        font-size: 12px;
+    }
+    
+    .card .active-components {
+        font-size: 12px;
+    }
+    
+    .card .target {
+        font-size: 13px;
+    }
+>>>>>>> Stashed changes
 }

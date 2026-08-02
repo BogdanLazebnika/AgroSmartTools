@@ -74,6 +74,7 @@ function toggleTheme() {
 document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
 /* ===== РЕНДЕРИНГ КАРТОК ===== */
+/* ===== РЕНДЕРИНГ КАРТОК ===== */
 function renderCards(productList, containerId = 'productGrid', noResultId = 'noResults', view = currentView) {
     const grid = document.getElementById(containerId);
     const noResult = document.getElementById(noResultId);
@@ -92,10 +93,11 @@ function renderCards(productList, containerId = 'productGrid', noResultId = 'noR
         const cropTags = p.crops ? p.crops.map(c => `<span class="crop-tag">${cropLabel(c)}</span>`).join(' ') : '';
         return `
             <div class="card" data-id="${p.id}">
+                ${p.image ? `<img src="${p.image}" alt="${p.name}" class="product-image" loading="lazy" onerror="this.style.display='none'" />` : ''}
                 <div class="card-top">
                     <div>
                         <div class="badge ${p.type}">${p.type === 'bio' ? '🟢 Біо' : '🟠 Хімія'}</div>
-                        <h3>${p.name}</h3>
+                        <h3>${p.icon || '📦'} ${p.name}</h3>
                     </div>
                 </div>
                 <div class="sub">
@@ -242,8 +244,9 @@ function openDetailModal(product) {
     content.innerHTML = `
         <div class="modal-header">
             <div>
+                ${product.image ? `<img src="${product.image}" alt="${product.name}" class="modal-product-image" loading="lazy" onerror="this.style.display='none'" />` : ''}
                 <span class="modal-badge ${product.type}">${product.type === 'bio' ? '🟢 Біо' : '🟠 Хімія'}</span>
-                <h2>${product.name}</h2>
+                <h2>${product.icon || '📦'} ${product.name}</h2>
             </div>
             <button class="modal-close" id="detailModalClose">✕</button>
         </div>
@@ -297,6 +300,7 @@ function openDetailModal(product) {
         copyText(text);
     });
 }
+
 
 /* ===== ПОМІЧНИК ===== */
 function getDetailOptions(problem) {
@@ -470,3 +474,16 @@ document.getElementById('symptomInput').addEventListener('keydown', (e) => {
 
 /* ===== ІНІЦІАЛІЗАЦІЯ ===== */
 updateProductGrid();
+
+
+
+
+
+/* ============================================================
+   ФАЙЛ: script.js
+   ОПИС: Основна логіка застосунку
+   ВЕРСІЯ: 2.2 — додано підтримку зображень у картках і модалках
+   ============================================================ */
+
+// ... (попередній код без змін)
+

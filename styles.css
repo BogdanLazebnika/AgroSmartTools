@@ -1063,3 +1063,56 @@ body {
         justify-content: center;
     }
 }
+
+
+
+/* ===== ЗОБРАЖЕННЯ ПРОДУКТІВ ===== */
+.product-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    background: var(--bg-filter);
+    transition: var(--transition);
+}
+
+.product-image:hover {
+    transform: scale(1.01);
+}
+
+.modal-product-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    display: block;
+    border: 2px solid var(--border);
+}
+
+/* ===== АДАПТИВНІСТЬ ДЛЯ ЗОБРАЖЕНЬ ===== */
+@media (max-width: 700px) {
+    .product-image {
+        height: 120px;
+    }
+    
+    .modal-product-image {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+.grid.list .product-image {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .grid.list .product-image {
+        width: 80px;
+        height: 80px;
+    }
+}

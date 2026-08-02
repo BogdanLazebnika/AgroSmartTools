@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>AgroHelper 2.1</title>
+    <!-- Підключення стилів -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА -->
+        <header class="header">
+            <div class="logo">
+                🌱 AgroHelper
+                <span>2.1</span>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Перемкнути тему">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <nav class="nav" id="mainNav">
+                    <a class="active" data-page="products">📦 Продукти</a>
+                    <a data-page="assistant">🎯 Помічник</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- СТОРІНКА: ПРОДУКТИ -->
+        <div class="page active" id="page-products">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" placeholder="🔍 Пошук за назвою, проблемою..." />
+                </div>
+                <button class="btn" id="symptomModalBtn">🧩 За симптомом</button>
+                <button class="btn btn-outline" id="resetFiltersBtn">↺ Скинути</button>
+            </div>
+
+            <div class="filter-section" id="filterSection">
+                <div class="filter-group">
+                    <span class="filter-label">Тип</span>
+                    <span class="tag active" data-filter="all">Всі</span>
+                    <span class="tag" data-filter="bio">🟢 Біо</span>
+                    <span class="tag" data-filter="chem">🟠 Хімія</span>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Місце</span>
+                    <span class="tag" data-filter="city">🌿 Город</span>
+                    <span class="tag" data-filter="greenhouse">🌱 Теплиця</span>
+                    <span class="tag" data-filter="garden">🌳 Сад</span>
+                    <span class="tag" data-filter="field">🌾 Поле</span>
+                    <span class="tag" data-filter="berry">🫐 Ягідник</span>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Культура</span>
+                    <span class="tag" data-filter="crop-tomato">🍅 Томат</span>
+                    <span class="tag" data-filter="crop-cucumber">🥒 Огірок</span>
+                    <span class="tag" data-filter="crop-pepper">🌶 Перець</span>
+                    <span class="tag" data-filter="crop-potato">🥔 Картопля</span>
+                    <span class="tag" data-filter="crop-strawberry">🍓 Полуниця</span>
+                    <span class="tag" data-filter="crop-grape">🍇 Виноград</span>
+                    <span class="tag" data-filter="crop-apple">🍎 Яблуня</span>
+                    <span class="tag" data-filter="crop-universal">🌿 Універсальна</span>
+                </div>
+                <div class="view-toggle">
+                    <button class="active" data-view="grid">📐 Сітка</button>
+                    <button data-view="list">📋 Список</button>
+                </div>
+            </div>
+
+            <div id="productGrid" class="grid"></div>
+            <div id="noResults" class="text-center text-muted mt-8 hidden">Нічого не знайдено 😕</div>
+        </div>
+
+        <!-- СТОРІНКА: ПОМІЧНИК -->
+        <div class="page" id="page-assistant">
+            <h2 style="margin-bottom:4px;">🎯 Помічник менеджера</h2>
+            <p style="color:var(--text-secondary); margin-bottom:16px;">Оберіть параметри — система миттєво підбере продукти.</p>
+
+            <div class="assistant-status" id="assistantStatus">
+                <span class="pill" id="statusPlace">📍 Місце: <span class="highlight">не обрано</span></span>
+                <span class="pill" id="statusProblem">🐛 Проблема: <span class="highlight">не обрано</span></span>
+                <span class="pill" id="statusDetail">🔍 Деталь: <span class="highlight">—</span></span>
+                <span class="pill active" id="statusCount">📦 Знайдено: <span class="highlight">0</span></span>
+            </div>
+
+            <div class="assistant-steps">
+                <div class="assistant-step">
+                    <div class="step-title">📍 Крок 1. Де вирощує?</div>
+                    <div class="options" data-step="place">
+                        <span class="opt" data-value="city">🌿 Город</span>
+                        <span class="opt" data-value="greenhouse">🌱 Теплиця</span>
+                        <span class="opt" data-value="garden">🌳 Сад</span>
+                        <span class="opt" data-value="field">🌾 Поле</span>
+                        <span class="opt" data-value="berry">🫐 Ягідник</span>
+                    </div>
+                </div>
+
+                <div class="assistant-step">
+                    <div class="step-title">🐛 Крок 2. Яка проблема?</div>
+                    <div class="options" data-step="problem">
+                        <span class="opt" data-value="pests">🐜 Шкідники</span>
+                        <span class="opt" data-value="diseases">🍄 Хвороби</span>
+                        <span class="opt" data-value="nutrition">🌿 Живлення</span>
+                        <span class="opt" data-value="stress">💧 Стрес</span>
+                        <span class="opt" data-value="prevention">🛡️ Профілактика</span>
+                    </div>
+                </div>
+
+                <div class="assistant-step">
+                    <div class="step-title">🔍 Крок 3. Конкретика</div>
+                    <div class="options" id="detailOptions" data-step="detail">
+                        <span class="opt active" data-value="all">Всі</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="assistantResults">
+                <div class="grid" id="assistantGrid"></div>
+                <div id="assistantNoResults" class="text-center text-muted mt-8 hidden">Немає продуктів за цими критеріями.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: ДЕТАЛІ ПРОДУКТУ -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal" id="detailModalContent"></div>
+    </div>
+
+    <!-- МОДАЛКА: СИМПТОМИ -->
+    <div class="modal-overlay" id="symptomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2>🧩 Пошук за симптомом</h2>
+                    <p style="color:var(--text-secondary); font-size:15px; margin-top:4px;">Введіть слово, яке сказав клієнт</p>
+                </div>
+                <button class="modal-close" id="symptomClose">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="symptomInput" placeholder="Наприклад: гниль, трипс, жовтіє..." />
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="symptomCloseBtn">Скасувати</button>
+                    <button class="btn btn-primary" id="symptomSearch">Шукати</button>
+                </div>
+                <div id="symptomResults" class="symptom-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ТОСТ -->
+    <div class="toast" id="toast">📋 Скопійовано!</div>
+
+    <!-- ПІДКЛЮЧЕННЯ СКРИПТІВ -->
+    <script src="data/products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

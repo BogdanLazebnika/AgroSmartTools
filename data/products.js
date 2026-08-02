@@ -1,52 +1,15 @@
 /* ============================================================
    ФАЙЛ: data/products.js
    ОПИС: База даних продуктів (30+ позицій)
-   ЯК ДОДАТИ НОВИЙ ПРОДУКТ:
-   1. Скопіюйте об'єкт із прикладу нижче
-   2. Змініть значення полів:
-      - id: унікальний номер (наступний після останнього)
-      - name: назва продукту
-      - type: "bio" або "chem"
-      - places: масив місць вирощування 
-        (city, greenhouse, garden, field, berry)
-      - crops: масив культур 
-        (crop-tomato, crop-cucumber, crop-pepper, crop-potato, 
-         crop-strawberry, crop-grape, crop-apple, crop-universal)
-      - problems: масив типів проблем
-        (pests, diseases, nutrition, stress, prevention)
-      - detail: масив ключових слів для конкретики
-      - description: короткий опис (1 рядок)
-      - script: готовий скрипт для клієнта
-      - full: повний розгорнутий опис
-      - compatibility: з чим сумісний
-      - notMix: з чим НЕ змішувати
-      - when: коли застосовувати
-      - dosage: дозування (необов'язково)
+   ВЕРСІЯ: 2.2 — додано підтримку зображень
    ============================================================ */
 
 const products = [
-    /* ===== ПРИКЛАД НОВОГО ПРОДУКТУ =====
-    {
-        id: 31,
-        name: 'Назва продукту',
-        type: 'bio',
-        places: ['city', 'greenhouse'],
-        crops: ['crop-tomato', 'crop-pepper'],
-        problems: ['pests', 'diseases'],
-        detail: ['трипс', 'попелиця'],
-        description: 'Короткий опис продукту.',
-        script: 'Готовий скрипт для клієнта.',
-        full: 'Повний розгорнутий опис продукту, механізм дії, переваги.',
-        compatibility: '✅ З чим сумісний',
-        notMix: '❌ З чим не змішувати',
-        when: 'Коли застосовувати',
-        dosage: 'Дозування (опціонально)'
-    },
-    ===== КІНЕЦЬ ПРИКЛАДУ ===== */
-
     {
         id: 1,
         name: 'Метабо АК',
+        image: 'https://picsum.photos/seed/metabo/400/300',
+        icon: '🧬',
         type: 'bio',
         places: ['city', 'greenhouse', 'berry'],
         crops: ['crop-cucumber', 'crop-pepper', 'crop-tomato', 'crop-universal'],
@@ -63,6 +26,8 @@ const products = [
     {
         id: 2,
         name: 'pH Хамелеон',
+        image: 'https://picsum.photos/seed/ph/400/300',
+        icon: '⚗️',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -79,6 +44,8 @@ const products = [
     {
         id: 3,
         name: 'Super Adjuvant',
+        image: 'https://picsum.photos/seed/adjuvant/400/300',
+        icon: '💧',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -95,6 +62,8 @@ const products = [
     {
         id: 4,
         name: 'Infinity',
+        image: 'https://picsum.photos/seed/infinity/400/300',
+        icon: '♾️',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -111,6 +80,8 @@ const products = [
     {
         id: 5,
         name: 'Фунгіцид Комбо',
+        image: 'https://picsum.photos/seed/fungicide/400/300',
+        icon: '🛡️',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-cucumber'],
@@ -127,6 +98,8 @@ const products = [
     {
         id: 6,
         name: 'Фосфорно-Калійний Фосфіт',
+        image: 'https://picsum.photos/seed/phosphite/400/300',
+        icon: '🌾',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-grape', 'crop-apple'],
@@ -143,6 +116,8 @@ const products = [
     {
         id: 7,
         name: 'Мідний Хелат 66',
+        image: 'https://picsum.photos/seed/copper/400/300',
+        icon: '🟫',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-grape', 'crop-apple'],
@@ -159,6 +134,8 @@ const products = [
     {
         id: 8,
         name: 'Азото-Фосфорний Старт',
+        image: 'https://picsum.photos/seed/start/400/300',
+        icon: '🚀',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -175,6 +152,8 @@ const products = [
     {
         id: 9,
         name: 'Калій-Магній Сульфат',
+        image: 'https://picsum.photos/seed/kalimag/400/300',
+        icon: '🧂',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-strawberry', 'crop-grape', 'crop-universal'],
@@ -191,6 +170,8 @@ const products = [
     {
         id: 10,
         name: 'Біо-Гумат Калію',
+        image: 'https://picsum.photos/seed/humate/400/300',
+        icon: '🌱',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -207,6 +188,8 @@ const products = [
     {
         id: 11,
         name: 'Триходерма Біо',
+        image: 'https://picsum.photos/seed/trichoderma/400/300',
+        icon: '🍄',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -223,6 +206,8 @@ const products = [
     {
         id: 12,
         name: 'Бакто-Фосфін',
+        image: 'https://picsum.photos/seed/bacto/400/300',
+        icon: '🦠',
         type: 'bio',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -239,6 +224,8 @@ const products = [
     {
         id: 13,
         name: 'Циркон-Еко',
+        image: 'https://picsum.photos/seed/zircon/400/300',
+        icon: '🌀',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -255,6 +242,8 @@ const products = [
     {
         id: 14,
         name: 'Екогель Антистрес',
+        image: 'https://picsum.photos/seed/ecogel/400/300',
+        icon: '💚',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -271,6 +260,8 @@ const products = [
     {
         id: 15,
         name: 'Міко-Гранули',
+        image: 'https://picsum.photos/seed/mico/400/300',
+        icon: '🌍',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -287,6 +278,8 @@ const products = [
     {
         id: 16,
         name: 'Актара-Гранд',
+        image: 'https://picsum.photos/seed/aktara/400/300',
+        icon: '🐞',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-pepper', 'crop-universal'],
@@ -303,6 +296,8 @@ const products = [
     {
         id: 17,
         name: 'Фітоверм-М',
+        image: 'https://picsum.photos/seed/fitoverm/400/300',
+        icon: '🕷️',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-strawberry', 'crop-universal'],
@@ -319,6 +314,8 @@ const products = [
     {
         id: 18,
         name: 'Корадо-Супер',
+        image: 'https://picsum.photos/seed/korado/400/300',
+        icon: '⚡',
         type: 'chem',
         places: ['city', 'field'],
         crops: ['crop-potato', 'crop-tomato'],
@@ -335,6 +332,8 @@ const products = [
     {
         id: 19,
         name: 'Сірка-Колоїдна',
+        image: 'https://picsum.photos/seed/sulfur/400/300',
+        icon: '🟡',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden'],
         crops: ['crop-grape', 'crop-apple', 'crop-tomato', 'crop-cucumber'],
@@ -351,6 +350,8 @@ const products = [
     {
         id: 20,
         name: 'Престиж-Старт',
+        image: 'https://picsum.photos/seed/prestige/400/300',
+        icon: '🥔',
         type: 'chem',
         places: ['city', 'field'],
         crops: ['crop-potato'],
@@ -367,6 +368,8 @@ const products = [
     {
         id: 21,
         name: 'Корне-Стимул',
+        image: 'https://picsum.photos/seed/korne/400/300',
+        icon: '🌿',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -383,6 +386,8 @@ const products = [
     {
         id: 22,
         name: 'Розсада-Макс',
+        image: 'https://picsum.photos/seed/rozsada/400/300',
+        icon: '🌱',
         type: 'chem',
         places: ['city', 'greenhouse'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -399,6 +404,8 @@ const products = [
     {
         id: 23,
         name: 'Бор-Хелат',
+        image: 'https://picsum.photos/seed/bor/400/300',
+        icon: '🔵',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-strawberry', 'crop-grape', 'crop-apple'],
@@ -415,6 +422,8 @@ const products = [
     {
         id: 24,
         name: 'Цинк-Хелат',
+        image: 'https://picsum.photos/seed/zinc/400/300',
+        icon: '⚪',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -431,6 +440,8 @@ const products = [
     {
         id: 25,
         name: 'Залізо-Хелат 13%',
+        image: 'https://picsum.photos/seed/iron/400/300',
+        icon: '🟤',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-strawberry', 'crop-grape', 'crop-apple'],
@@ -447,6 +458,8 @@ const products = [
     {
         id: 26,
         name: 'Енергія-Макс',
+        image: 'https://picsum.photos/seed/energy/400/300',
+        icon: '⚡',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -463,6 +476,8 @@ const products = [
     {
         id: 27,
         name: 'Азот-Амонійний',
+        image: 'https://picsum.photos/seed/nitrogen/400/300',
+        icon: '⬆️',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-universal'],
@@ -479,6 +494,8 @@ const products = [
     {
         id: 28,
         name: 'Фосфат-Моно',
+        image: 'https://picsum.photos/seed/phosphate/400/300',
+        icon: '⬇️',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -495,6 +512,8 @@ const products = [
     {
         id: 29,
         name: 'Калій-Актив',
+        image: 'https://picsum.photos/seed/potassium/400/300',
+        icon: '🔺',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-strawberry', 'crop-grape', 'crop-apple', 'crop-universal'],
@@ -511,6 +530,8 @@ const products = [
     {
         id: 30,
         name: 'Універсал-Комплекс',
+        image: 'https://picsum.photos/seed/universal/400/300',
+        icon: '🧪',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],

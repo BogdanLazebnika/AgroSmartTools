@@ -1,6 +1,7 @@
 /* ============================================================
    ФАЙЛ: styles.css
    ОПИС: Глобальні стилі, теми, анімації та адаптивність
+   ВЕРСІЯ: 2.2 — оновлено модальне вікно (фото зліва, назва справа)
    ============================================================ */
 
 /* ===== ЗМІННІ ТЕМ ===== */
@@ -635,7 +636,10 @@ body {
     transform: none !important;
 }
 
-/* ===== МОДАЛЬНІ ВІКНА ===== */
+/* ============================================================
+   МОДАЛЬНІ ВІКНА (оновлені)
+   ============================================================ */
+
 .modal-overlay {
     display: none;
     position: fixed;
@@ -658,11 +662,10 @@ body {
 
 .modal {
     background: var(--bg-modal);
-    max-width: 620px;
+    max-width: 700px;
     width: 100%;
     max-height: 90vh;
     border-radius: 28px;
-    padding: 0;
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
     animation: modalSlide 0.3s ease;
     overflow: hidden;
@@ -675,49 +678,83 @@ body {
     100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* ===== ХЕДЕР МОДАЛКИ (фото зліва, назва справа) ===== */
 .modal-header {
     padding: 24px 28px 16px;
     border-bottom: 1px solid var(--border);
     display: flex;
-    justify-content: space-between;
+    gap: 20px;
     align-items: flex-start;
-    gap: 12px;
+    transition: border var(--transition);
 }
 
-.modal-header .modal-badge {
+.modal-header-left {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Фото продукту в модалці */
+.modal-product-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    background: var(--bg-filter);
+    transition: border var(--transition);
+}
+
+/* Блок із назвою та баджем */
+.modal-header-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.modal-header-info .modal-badge {
     display: inline-block;
     font-size: 11px;
     font-weight: 600;
     padding: 2px 14px;
     border-radius: 40px;
     letter-spacing: 0.3px;
+    width: fit-content;
 }
 
-.modal-header .modal-badge.bio {
+.modal-header-info .modal-badge.bio {
     background: #ddf0d9;
     color: #0d4820;
 }
-[data-theme="dark"] .modal-header .modal-badge.bio {
+[data-theme="dark"] .modal-header-info .modal-badge.bio {
     background: #1a4a2a;
     color: #8bc48a;
 }
 
-.modal-header .modal-badge.chem {
+.modal-header-info .modal-badge.chem {
     background: #ffefe5;
     color: #a3491a;
 }
-[data-theme="dark"] .modal-header .modal-badge.chem {
+[data-theme="dark"] .modal-header-info .modal-badge.chem {
     background: #4a2a1a;
     color: #e8a87a;
 }
 
-.modal-header h2 {
-    font-size: 26px;
+.modal-header-info h2 {
+    font-size: 24px;
     font-weight: 700;
-    margin: 4px 0 0;
     color: var(--text);
+    margin: 2px 0 0;
+    line-height: 1.2;
+    word-break: break-word;
 }
 
+/* Кнопка закриття */
 .modal-close {
     background: var(--bg-filter);
     border: 1px solid var(--border);
@@ -732,6 +769,7 @@ body {
     justify-content: center;
     color: var(--text);
     flex-shrink: 0;
+    margin-top: -4px;
 }
 
 .modal-close:hover {
@@ -739,17 +777,19 @@ body {
     transform: rotate(90deg);
 }
 
+/* ===== ТІЛО МОДАЛКИ ===== */
 .modal-body {
     padding: 20px 28px 28px;
     overflow-y: auto;
-    max-height: calc(90vh - 120px);
+    max-height: calc(90vh - 160px);
 }
 
+/* Мета-теги (місця, культури) */
 .modal-body .meta {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 12px;
-    margin: 6px 0 14px;
+    margin-bottom: 16px;
     font-size: 14px;
     color: var(--text-secondary);
 }
@@ -762,17 +802,35 @@ body {
     font-size: 13px;
 }
 
+/* Повний опис */
 .modal-body .full-desc {
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--text);
-    margin: 10px 0 18px;
-    padding: 14px 18px;
+    margin: 0 0 18px;
+    padding: 16px 20px;
     background: var(--bg-filter);
     border-radius: var(--radius-sm);
-    border-left: 3px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    transition: background var(--transition);
 }
 
+/* Дозування */
+.modal-body .dosage-info {
+    margin: 0 0 16px;
+    padding: 10px 16px;
+    background: var(--bg-filter);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.modal-body .dosage-info strong {
+    color: var(--text);
+}
+
+/* Секції */
 .modal-body .section {
     margin-top: 16px;
     border-top: 1px solid var(--border);
@@ -801,11 +859,12 @@ body {
     font-weight: bold;
 }
 
+/* Скрипт-бокс */
 .modal-body .script-box {
     background: var(--bg-filter);
-    padding: 14px 18px;
+    padding: 16px 20px;
     border-radius: var(--radius-sm);
-    margin-top: 16px;
+    margin-top: 18px;
     border-left: 4px solid var(--accent);
     transition: background var(--transition);
 }
@@ -821,7 +880,7 @@ body {
 
 .modal-body .script-box p {
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--text);
 }
 
@@ -852,6 +911,7 @@ body {
 
 .modal-body .btn-sm.primary:hover {
     background: var(--accent-hover);
+    border-color: var(--accent-hover);
 }
 
 /* ===== МОДАЛКА СИМПТОМІВ ===== */
@@ -989,6 +1049,23 @@ body {
     gap: 6px;
 }
 
+/* ============================================================
+   ЗОБРАЖЕННЯ ПРОДУКТІВ У КАРТКАХ
+   ============================================================ */
+.product-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    background: var(--bg-filter);
+    transition: var(--transition);
+}
+
+.product-image:hover {
+    transform: scale(1.01);
+}
+
 /* ===== АДАПТИВНІСТЬ ===== */
 @media (max-width: 700px) {
     .header {
@@ -1026,6 +1103,7 @@ body {
         height: 46px;
     }
 
+    /* Модалка на мобільних */
     .modal {
         max-width: 100%;
         border-radius: 20px;
@@ -1033,15 +1111,41 @@ body {
     }
 
     .modal-header {
-        padding: 18px 20px 12px;
+        padding: 16px 18px 12px;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
-    .modal-header h2 {
-        font-size: 22px;
+    .modal-header-left {
+        gap: 12px;
+        width: 100%;
+    }
+
+    .modal-product-image {
+        width: 70px;
+        height: 70px;
+    }
+
+    .modal-header-info h2 {
+        font-size: 20px;
     }
 
     .modal-body {
-        padding: 16px 20px 20px;
+        padding: 14px 18px 20px;
+        max-height: calc(90vh - 140px);
+    }
+
+    .modal-body .full-desc {
+        font-size: 15px;
+        padding: 12px 16px;
+    }
+
+    .modal-body .script-box p {
+        font-size: 15px;
+    }
+
+    .product-image {
+        height: 120px;
     }
 }
 
@@ -1061,5 +1165,35 @@ body {
     .toolbar .btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .modal-header-left {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .modal-header-info {
+        align-items: center;
+    }
+
+    .modal-product-image {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* ===== АДАПТИВНІСТЬ ДЛЯ ЗОБРАЖЕНЬ У СПИСКУ ===== */
+.grid.list .product-image {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .grid.list .product-image {
+        width: 80px;
+        height: 80px;
     }
 }

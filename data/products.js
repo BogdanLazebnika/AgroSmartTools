@@ -1,33 +1,74 @@
 /* ============================================================
    ФАЙЛ: data/products.js
    ОПИС: База даних продуктів (30+ позицій)
-   ВЕРСІЯ: 2.2 — додано підтримку зображень
+   ЯК ДОДАТИ НОВИЙ ПРОДУКТ:
+   1. Скопіюйте об'єкт із прикладу нижче
+   2. Змініть значення полів:
+      - id: унікальний номер (наступний після останнього)
+      - name: назва продукту
+      - type: "bio" або "chem"
+      - places: масив місць вирощування 
+        (city, greenhouse, garden, field, berry)
+      - crops: масив культур 
+        (crop-tomato, crop-cucumber, crop-pepper, crop-potato, 
+         crop-strawberry, crop-grape, crop-apple, crop-universal)
+      - problems: масив типів проблем
+        (pests, diseases, nutrition, stress, prevention)
+      - detail: масив ключових слів для конкретики
+      - description: короткий опис (1 рядок)
+      - script: готовий скрипт для клієнта
+      - full: повний розгорнутий опис
+      - compatibility: з чим сумісний
+      - notMix: з чим НЕ змішувати
+      - when: коли застосовувати
+      - dosage: дозування (необов'язково)
    ============================================================ */
 
 const products = [
+    /* ===== ПРИКЛАД НОВОГО ПРОДУКТУ =====
+    {
+        id: 31,
+        name: 'Назва продукту',
+        type: 'bio',
+        places: ['city', 'greenhouse'],
+        crops: ['crop-tomato', 'crop-pepper'],
+        problems: ['pests', 'diseases'],
+        detail: ['трипс', 'попелиця'],
+        description: 'Короткий опис продукту.',
+        script: 'Готовий скрипт для клієнта.',
+        full: 'Повний розгорнутий опис продукту, механізм дії, переваги.',
+        compatibility: '✅ З чим сумісний',
+        notMix: '❌ З чим не змішувати',
+        when: 'Коли застосовувати',
+        dosage: 'Дозування (опціонально)'
+    },
+    ===== КІНЕЦЬ ПРИКЛАДУ ===== */
+
     {
         id: 1,
+<<<<<<< Updated upstream
         name: 'Метабо АК',
-        image: 'https://picsum.photos/seed/metabo/400/300',
-        icon: '🧬',
+=======
+        name: 'Азотікс Соя',
+        image: 'https://picsum.photos/seed/azotix-soya/400/300',
+        icon: '🫘',
+>>>>>>> Stashed changes
         type: 'bio',
-        places: ['city', 'greenhouse', 'berry'],
-        crops: ['crop-cucumber', 'crop-pepper', 'crop-tomato', 'crop-universal'],
-        problems: ['pests'],
-        detail: ['трипс', 'попелиця', 'білокрилка'],
-        description: 'Біологічний інсектицид проти сисних шкідників.',
-        script: 'Рекомендую Метабо АК + прилипач. Працює м’яко, але надійно проти трипсу та попелиці.',
-        full: 'Метабо АК — системний біопрепарат на основі ентомопатогенних грибів. Діє на личинки та дорослих особин шкідників. Безпечний для бджіл та ентомофагів. Рекомендований для інтегрованих систем захисту рослин.',
-        compatibility: '✅ pH Хамелеон, Super Adjuvant, більшість біопрепаратів',
-        notMix: '❌ Лужні розчини, мідьвмісні препарати',
-        when: 'Профілактично: раз на 14 днів. При появі: 2 обробки з інтервалом 5-7 днів.',
-        dosage: '1-2 л/га, 10-20 мл на 10 л води'
+        places: ['field'],
+        crops: ['crop-soy'],
+        problems: ['nutrition', 'prevention', 'stress'],
+        detail: ['інокуляція', 'азотфіксація', 'соя', 'коренева система', 'старт', 'бульбочки'],
+        description: 'Комплексний біоінокулянт для сої з азотфіксуючими бактеріями, стимуляторами росту та біозахистом.',
+        script: 'Якщо вирощуєте сою, рекомендую Азотікс Соя. Він забезпечує активну азотфіксацію, формує сильну кореневу систему, захищає від ґрунтових патогенів і дозволяє зменшити витрати мінеральних добрив.',
+        full: 'Комплексний біопрепарат нового покоління для інокуляції насіння сої. Містить Rhizobium, Bradyrhizobium, Azotobacter, Trichoderma, Bacillus, амінокислоти та ферментований фосфор і калій. Покращує розвиток коренів, стимулює ріст, забезпечує біологічний азот та захищає рослини протягом вегетації.',
+        compatibility: '✅ Біопрепарати, регулятори росту, інсектициди, мікродобрива, більшість протруйників для бобових',
+        notMix: '❌ Протруйники з високою бактерицидною дією (тебуконазол, дифеноконазол, карбендазим, беноміл, тирам, каптан)',
+        when: 'Перед посівом — інокуляція насіння сої.',
+        dosage: '1,5 кг/т насіння (порошок) або 1 л інокулянта + 1 л стимулятора + 5 л води на 1 т насіння'
     },
     {
         id: 2,
         name: 'pH Хамелеон',
-        image: 'https://picsum.photos/seed/ph/400/300',
-        icon: '⚗️',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -44,8 +85,6 @@ const products = [
     {
         id: 3,
         name: 'Super Adjuvant',
-        image: 'https://picsum.photos/seed/adjuvant/400/300',
-        icon: '💧',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -62,8 +101,6 @@ const products = [
     {
         id: 4,
         name: 'Infinity',
-        image: 'https://picsum.photos/seed/infinity/400/300',
-        icon: '♾️',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -80,8 +117,6 @@ const products = [
     {
         id: 5,
         name: 'Фунгіцид Комбо',
-        image: 'https://picsum.photos/seed/fungicide/400/300',
-        icon: '🛡️',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-cucumber'],
@@ -98,8 +133,6 @@ const products = [
     {
         id: 6,
         name: 'Фосфорно-Калійний Фосфіт',
-        image: 'https://picsum.photos/seed/phosphite/400/300',
-        icon: '🌾',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-grape', 'crop-apple'],
@@ -116,8 +149,6 @@ const products = [
     {
         id: 7,
         name: 'Мідний Хелат 66',
-        image: 'https://picsum.photos/seed/copper/400/300',
-        icon: '🟫',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-grape', 'crop-apple'],
@@ -134,8 +165,6 @@ const products = [
     {
         id: 8,
         name: 'Азото-Фосфорний Старт',
-        image: 'https://picsum.photos/seed/start/400/300',
-        icon: '🚀',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -152,8 +181,6 @@ const products = [
     {
         id: 9,
         name: 'Калій-Магній Сульфат',
-        image: 'https://picsum.photos/seed/kalimag/400/300',
-        icon: '🧂',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-strawberry', 'crop-grape', 'crop-universal'],
@@ -170,8 +197,6 @@ const products = [
     {
         id: 10,
         name: 'Біо-Гумат Калію',
-        image: 'https://picsum.photos/seed/humate/400/300',
-        icon: '🌱',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -188,8 +213,6 @@ const products = [
     {
         id: 11,
         name: 'Триходерма Біо',
-        image: 'https://picsum.photos/seed/trichoderma/400/300',
-        icon: '🍄',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -206,8 +229,6 @@ const products = [
     {
         id: 12,
         name: 'Бакто-Фосфін',
-        image: 'https://picsum.photos/seed/bacto/400/300',
-        icon: '🦠',
         type: 'bio',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -224,8 +245,6 @@ const products = [
     {
         id: 13,
         name: 'Циркон-Еко',
-        image: 'https://picsum.photos/seed/zircon/400/300',
-        icon: '🌀',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -242,8 +261,6 @@ const products = [
     {
         id: 14,
         name: 'Екогель Антистрес',
-        image: 'https://picsum.photos/seed/ecogel/400/300',
-        icon: '💚',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -260,8 +277,6 @@ const products = [
     {
         id: 15,
         name: 'Міко-Гранули',
-        image: 'https://picsum.photos/seed/mico/400/300',
-        icon: '🌍',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -278,8 +293,6 @@ const products = [
     {
         id: 16,
         name: 'Актара-Гранд',
-        image: 'https://picsum.photos/seed/aktara/400/300',
-        icon: '🐞',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-tomato', 'crop-potato', 'crop-pepper', 'crop-universal'],
@@ -296,8 +309,6 @@ const products = [
     {
         id: 17,
         name: 'Фітоверм-М',
-        image: 'https://picsum.photos/seed/fitoverm/400/300',
-        icon: '🕷️',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-strawberry', 'crop-universal'],
@@ -314,8 +325,6 @@ const products = [
     {
         id: 18,
         name: 'Корадо-Супер',
-        image: 'https://picsum.photos/seed/korado/400/300',
-        icon: '⚡',
         type: 'chem',
         places: ['city', 'field'],
         crops: ['crop-potato', 'crop-tomato'],
@@ -332,8 +341,6 @@ const products = [
     {
         id: 19,
         name: 'Сірка-Колоїдна',
-        image: 'https://picsum.photos/seed/sulfur/400/300',
-        icon: '🟡',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden'],
         crops: ['crop-grape', 'crop-apple', 'crop-tomato', 'crop-cucumber'],
@@ -350,8 +357,6 @@ const products = [
     {
         id: 20,
         name: 'Престиж-Старт',
-        image: 'https://picsum.photos/seed/prestige/400/300',
-        icon: '🥔',
         type: 'chem',
         places: ['city', 'field'],
         crops: ['crop-potato'],
@@ -368,8 +373,6 @@ const products = [
     {
         id: 21,
         name: 'Корне-Стимул',
-        image: 'https://picsum.photos/seed/korne/400/300',
-        icon: '🌿',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -386,8 +389,6 @@ const products = [
     {
         id: 22,
         name: 'Розсада-Макс',
-        image: 'https://picsum.photos/seed/rozsada/400/300',
-        icon: '🌱',
         type: 'chem',
         places: ['city', 'greenhouse'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -404,8 +405,6 @@ const products = [
     {
         id: 23,
         name: 'Бор-Хелат',
-        image: 'https://picsum.photos/seed/bor/400/300',
-        icon: '🔵',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-strawberry', 'crop-grape', 'crop-apple'],
@@ -422,8 +421,6 @@ const products = [
     {
         id: 24,
         name: 'Цинк-Хелат',
-        image: 'https://picsum.photos/seed/zinc/400/300',
-        icon: '⚪',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -440,8 +437,6 @@ const products = [
     {
         id: 25,
         name: 'Залізо-Хелат 13%',
-        image: 'https://picsum.photos/seed/iron/400/300',
-        icon: '🟤',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-strawberry', 'crop-grape', 'crop-apple'],
@@ -458,8 +453,6 @@ const products = [
     {
         id: 26,
         name: 'Енергія-Макс',
-        image: 'https://picsum.photos/seed/energy/400/300',
-        icon: '⚡',
         type: 'bio',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -476,8 +469,6 @@ const products = [
     {
         id: 27,
         name: 'Азот-Амонійний',
-        image: 'https://picsum.photos/seed/nitrogen/400/300',
-        icon: '⬆️',
         type: 'chem',
         places: ['city', 'greenhouse', 'field'],
         crops: ['crop-universal'],
@@ -494,8 +485,6 @@ const products = [
     {
         id: 28,
         name: 'Фосфат-Моно',
-        image: 'https://picsum.photos/seed/phosphate/400/300',
-        icon: '⬇️',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-cucumber', 'crop-universal'],
@@ -509,11 +498,10 @@ const products = [
         when: 'На початку цвітіння, при формуванні кореневої системи, для покращення зав\'язування плодів.',
         dosage: '100-200 кг/га, 10-20 г на 10 л води'
     },
+<<<<<<< Updated upstream
     {
         id: 29,
         name: 'Калій-Актив',
-        image: 'https://picsum.photos/seed/potassium/400/300',
-        icon: '🔺',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-tomato', 'crop-pepper', 'crop-strawberry', 'crop-grape', 'crop-apple', 'crop-universal'],
@@ -527,11 +515,12 @@ const products = [
         when: 'У період плодоутворення та дозрівання плодів, для покращення якості продукції.',
         dosage: '100-200 кг/га, 15-30 г на 10 л води'
     },
+=======
+  
+>>>>>>> Stashed changes
     {
         id: 30,
         name: 'Універсал-Комплекс',
-        image: 'https://picsum.photos/seed/universal/400/300',
-        icon: '🧪',
         type: 'chem',
         places: ['city', 'greenhouse', 'garden', 'field', 'berry'],
         crops: ['crop-universal'],
@@ -544,5 +533,50 @@ const products = [
         notMix: '❌ Не змішувати з вапняними матеріалами, золою та іншими лужними розчинами',
         when: 'Протягом всієї вегетації для підтримуючого живлення рослин.',
         dosage: '100-200 кг/га, 15-25 г на 10 л води'
+    },
+    // data/products.js
+    {
+        id: 31,
+        name: 'Супер-Гербіцид',
+        image: 'https://picsum.photos/seed/herbicide/400/300',
+        icon: '🌿',
+        type: 'chem',
+        places: ['field', 'city'],  // ← автоматично з'явиться у фільтрах
+        crops: ['crop-soy', 'crop-wheat'],  // ← автоматично з'явиться у фільтрах культур
+        problems: ['pests', 'diseases'],  // ← автоматично з'явиться у помічнику
+        detail: ['бур\'яни', 'однодольні', 'дводольні'],
+        description: 'Системний гербіцид проти широкого спектру бур\'янів.',
+        script: 'Супер-Гербіцид ефективно знищує бур\'яни на посівах сої та пшениці.',
+        full: 'Діюча речовина: гліфосат. Системний гербіцид для боротьби з однорічними та багаторічними бур\'янами.',
+        compatibility: '✅ З більшістю пестицидів',
+        notMix: '❌ Не змішувати з лужними препаратами',
+        when: 'До появи сходів культури або по вегетуючих бур\'янах.',
+        dosage: '2-4 л/га'
+    },
+    {
+        id: 32,
+        name: 'Біо-Фосфобактерія',
+        image: 'https://picsum.photos/seed/bio/400/300',
+        icon: '🦠',
+        type: 'bio',
+        places: ['field', 'city', 'greenhouse'],
+        crops: ['crop-soy', 'crop-wheat', 'crop-corn', 'crop-universal'],
+        problems: ['nutrition', 'prevention'],
+        detail: ['фосфор', 'бактерії', 'коренеутворення'],
+        description: 'Бактеріальний препарат для мобілізації фосфору.',
+        script: 'Біо-Фосфобактерія переводить важкодоступний фосфор у доступну для рослин форму.',
+        full: 'Живі культури фосфатмобілізуючих бактерій. Підвищує засвоєння фосфору на 30-40%.',
+        compatibility: '✅ З органічними добривами, біопрепаратами',
+        notMix: '❌ Не змішувати з хімічними фунгіцидами',
+        when: 'При посіві або по вегетуючих рослинах.',
+        dosage: '1-2 л/га',
+        advantages: [
+            'Мобілізує важкодоступний фосфор',
+            'Підвищує врожайність на 15-25%',
+            'Зменшує потребу в мінеральних добривах',
+            'Стимулює коренеутворення'
+        ],
+        active: ['Pseudomonas fluorescens', 'Bacillus megaterium'],
+        target: 'Польові культури (соя, пшениця, кукурудза)'
     }
 ];

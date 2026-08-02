@@ -234,6 +234,12 @@ document.querySelectorAll('.view-toggle button').forEach(btn => {
     });
 });
 
+/* ============================================================
+   ФАЙЛ: script.js
+   ОПИС: Основна логіка застосунку
+   ВЕРСІЯ: 2.2 — оновлено модальне вікно (фото зліва)
+   ============================================================ */
+
 /* ===== МОДАЛКА ДЕТАЛЕЙ ПРОДУКТУ ===== */
 function openDetailModal(product) {
     const modal = document.getElementById('detailModal');
@@ -243,10 +249,12 @@ function openDetailModal(product) {
 
     content.innerHTML = `
         <div class="modal-header">
-            <div>
+            <div class="modal-header-left">
                 ${product.image ? `<img src="${product.image}" alt="${product.name}" class="modal-product-image" loading="lazy" onerror="this.style.display='none'" />` : ''}
-                <span class="modal-badge ${product.type}">${product.type === 'bio' ? '🟢 Біо' : '🟠 Хімія'}</span>
-                <h2>${product.icon || '📦'} ${product.name}</h2>
+                <div class="modal-header-info">
+                    <span class="modal-badge ${product.type}">${product.type === 'bio' ? '🟢 Біо' : '🟠 Хімія'}</span>
+                    <h2>${product.icon || '📦'} ${product.name}</h2>
+                </div>
             </div>
             <button class="modal-close" id="detailModalClose">✕</button>
         </div>
@@ -260,7 +268,7 @@ function openDetailModal(product) {
                 ${product.full}
             </div>
 
-            ${product.dosage ? `<div style="margin: 8px 0 12px; padding: 8px 16px; background: var(--bg-filter); border-radius: var(--radius-sm); font-size: 14px; color: var(--text-secondary);"><strong>💧 Дозування:</strong> ${product.dosage}</div>` : ''}
+            ${product.dosage ? `<div class="dosage-info"><strong>💧 Дозування:</strong> ${product.dosage}</div>` : ''}
 
             <div class="section">
                 <h4>🔗 Сумісність</h4>
